@@ -1,0 +1,44 @@
+# Le Chen
+
+> Probabilist at Auburn University (stochastic partial differential equations). I formalize my own theorems in Lean 4, build the checks around them, and write down what those checks do not cover. This file summarizes https://chenle02.github.io/ for language models; its statements about public work link to their sources there.
+
+Le Chen is Associate Professor in the Department of Mathematics and Statistics at Auburn University. Contact: lzc0090@auburn.edu.
+
+## The question
+
+Does the formal statement say what the paper says? Lean checks a proof against a formal statement. Comparing that statement with the paper is a separate check. A statement can be proved correctly and still not be the theorem in the paper, because a hypothesis was added or dropped, a quantifier changed or a parameter range misread.
+
+## The example on the page
+
+Lemma A.1 of a 2015 joint paper in the Annals of Probability (arXiv:1307.0600) is printed for every b ≠ 0. In Lean, the identity is proved for b > 0 and t ≥ 0 (theorem LA_Phi_E), and its failure at b = −1, t = 1 is proved (theorem LA_Phi_E_false_at_neg_one). The paper uses the lemma only for positive b, so its results are not affected. For negative b and positive t the right side as printed exceeds the left side by 2√t/|b|; the page shows this numerically, as an illustration and not as a proof.
+
+## What can be checked today, and how far each item has been checked
+
+- Sixteen selected statements about the 2015 paper, proved in Lean: https://github.com/chenle02/chen-dalang-2015-moments-lean . Registered in Palomar as PALOMAR-2026-12-03-000073: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000073 . The proofs are checked by machine (Lean's kernel and two independent checkers, nanoda and con-ron; no axioms beyond Lean's three standard ones). That each Lean statement says what the paper says has been reviewed by AI only; no independent human review is documented. Palomar's review is automated; in its words, "It is not peer review, and it is not evidence that a mathematician has checked the result." The full paper is not claimed formalized.
+- Part of a paper from OpenAI's mathematics release: 21 identities about finite matrices from "Pure-Point Spectrum for the Two-Dimensional Anderson Model at Every Positive Disorder", each checked against its statement: https://github.com/chenle02/anderson-finite-core-lean . The paper is by OpenAI's math project, not by Le Chen; its main claim, localization, is not formalized.
+- A proof built on another group's library: https://github.com/chenle02/markovprocess-pilot uses Scott Armstrong's MarkovProcess library to prove optional stopping for Brownian motion at a truncated exit time. Almost all of it is Armstrong's work; the pilot adds about 250 lines and no new theorem.
+- lean-pkg, a registry and trust gate for Lean 4 packages (Apache-2.0): https://github.com/lean-pkg/lean-pkg . A package goes public only after two recorded checks: a build with its axioms, bound to one commit, and a run of the Lean comparator, which checks proofs against fixed statements. Written with Claude, directed and reviewed by Le Chen.
+- Lean libraries for stochastic partial differential equations: https://github.com/chenle02/walsh-integral-lean (space-time white noise, the Walsh stochastic integral) and https://github.com/chenle02/rough-heat-kernel-lean (heat flow of rough initial data). Built with Claude Code and Codex agents under Le Chen's direction.
+- A book developed with Le Chen's AI research system: "Stratonovich Waves Driven by Space-Time Gaussian Noise", arXiv:2611.23014, https://chenle02.github.io/stratonovich-ham-second-moment/ . Models from four families (Anthropic Claude, OpenAI GPT through Codex, DeepSeek and Kimi) drafted and reviewed the proofs under his direction; a review counted only across families. Public with its filtered development history, 627 review runs with their verdicts and 44 recorded failed approaches and errors. Limits: the technical chapters have not yet been read in full by a human; a Lean companion covers 59 of the 220 labelled results in whole and no main theorem end to end; the match between the Lean statements and the text was reviewed by AI, not by a person.
+- Four peer-reviewed papers in the Annals of Probability, all joint work: doi:10.1214/14-AOP954 (2015), doi:10.1214/15-AOP1040 (2017), doi:10.1214/18-AOP1277 (2019), doi:10.1214/24-aop1741 (2026). NSF CAREER award DMS-2443823 (2025 to 2030).
+
+## What is not yet shown
+
+For the 16 statements, hypotheses and known divergences are public and agents have reviewed fidelity, but no independent human review is documented. The companion's catalogue marks its review status "unchecked" and maps no Lean declaration to a statement of the paper. The test below has not been run: no model has judged its items, and Le Chen has not yet checked their expected answers. Whether such records, or a model's check, catch misstatements at a useful rate is open.
+
+## The test Le Chen wants to run
+
+The plan: about 200 test items made from the 16 statements: each statement with about a dozen copies changed in one place (a hypothesis, a quantifier or a range), together with the real misstatement. It would measure how often a model flags a mismatch with the paper, and how often it objects where there is none. A first set of 42 items is written and waits for his own check; no model has been run on it. The test checks the method; its rates will not rank models. Records, test items, prompts and results will be public under open licences, whatever the result. He would like to run the test with people who build or evaluate these models.
+
+## Videos
+
+Eleven episodes on the book (about twenty minutes each, synthetic voice; the playlist describes them as "introducing a draft manuscript, not yet independently reviewed as a whole"): https://www.youtube.com/playlist?list=PLWiXjeUrQ62k . The book's limits apply to them: its technical chapters have not yet been read in full by a human; Lean covers 59 of its 220 labelled results in whole and no main theorem end to end; the match between the Lean statements and the text was reviewed by AI, not by a person. Eight videos on lean-pkg: https://www.youtube.com/playlist?list=PLG2OKUkl58LM .
+
+## Other pages
+
+- Homepage at Auburn: https://webhome.auburn.edu/~lzc0090/
+- GitHub: https://github.com/chenle02
+- Google Scholar: https://scholar.google.com/citations?user=7CaQ23EAAAAJ
+- ORCID: https://orcid.org/0000-0001-8010-136X
+
+This page was drafted with AI assistance; Le Chen is responsible for its content. First version: 3 December 2026.
